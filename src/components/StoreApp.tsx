@@ -39,7 +39,9 @@ import {
   TrendingUp,
   Package2,
   Receipt,
+  Camera,
 } from 'lucide-react';
+import BarcodeScannerDialog from '@/components/BarcodeScannerDialog';
 
 function POSView() {
   const { cart, addToCart, removeFromCart, updateCartQuantity, clearCart, cartTotal, makeSale, products } = useStore();
@@ -250,6 +252,7 @@ function ProductsView() {
   const { products, categories, addProduct, updateProduct, deleteProduct } = useStore();
   const [isAddOpen, setIsAddOpen] = useState(false);
   const [isEditOpen, setIsEditOpen] = useState(false);
+  const [isScannerOpen, setIsScannerOpen] = useState(false);
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
   const [formData, setFormData] = useState({
     name: '',
@@ -349,7 +352,12 @@ function ProductsView() {
               </div>
               <div className="grid gap-2">
                 <Label>Código de Barras</Label>
-                <Input value={formData.barcode} onChange={(e) => setFormData({ ...formData, barcode: e.target.value })} />
+                <div className="flex gap-2">
+                  <Input value={formData.barcode} onChange={(e) => setFormData({ ...formData, barcode: e.target.value })} />
+                  <Button type="button" variant="outline" size="icon" onClick={() => setIsScannerOpen(true)}>
+                    <Camera className="h-4 w-4" />
+                  </Button>
+                </div>
               </div>
               <div className="grid grid-cols-2 gap-4">
                 <div className="grid gap-2">
@@ -440,7 +448,12 @@ function ProductsView() {
               </div>
               <div className="grid gap-2">
                 <Label>Código de Barras</Label>
-                <Input value={formData.barcode} onChange={(e) => setFormData({ ...formData, barcode: e.target.value })} />
+                <div className="flex gap-2">
+                  <Input value={formData.barcode} onChange={(e) => setFormData({ ...formData, barcode: e.target.value })} />
+                  <Button type="button" variant="outline" size="icon" onClick={() => setIsScannerOpen(true)}>
+                    <Camera className="h-4 w-4" />
+                  </Button>
+                </div>
               </div>
               <div className="grid grid-cols-2 gap-4">
                 <div className="grid gap-2">
@@ -485,6 +498,12 @@ function ProductsView() {
             </div>
         </DialogContent>
       </Dialog>
+
+      <BarcodeScannerDialog
+        open={isScannerOpen}
+        onOpenChange={setIsScannerOpen}
+        onDetected={(code) => setFormData((prev) => ({ ...prev, barcode: code }))}
+      />
     </div>
   );
 }
